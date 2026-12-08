@@ -388,3 +388,11 @@ goals.forEach(g => {
     `;
 });
 
+
+const cleanURL = new URL(window.location.href);
+
+if (cleanURL.searchParams.has("utm_source")) {
+    cleanURL.searchParams.delete("utm_source");
+    window.history.replaceState({}, "", cleanURL);
+}
+
